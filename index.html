@@ -116,6 +116,7 @@
     <div class="lang">
       <button id="btn-kr" class="on">KREYÒL</button>
       <button id="btn-fr">FR</button>
+      <button id="btn-en">EN</button>
     </div>
   </div>
 </div></header>
@@ -281,24 +282,83 @@
 <a class="float" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20bezwen%20yon%20enf%C3%B2masyon" aria-label="WhatsApp">✆</a>
 
 <script>
-  (function(){
-    var fr = {};
-    document.querySelectorAll('[data-fr]').forEach(function(el){
-      fr[el.dataset.k] = fr[el.dataset.k] || {};
+(function(){
+  var EN = {
+    "SAINT-MARC · HAÏTI": "SAINT-MARC · HAITI",
+    "Des livres, des formations et des services <em>faits en Haïti</em>": "Books, courses and services <em>made in Haiti</em>",
+    "Apprenez un métier, vendez vos produits, lisez nos romans. Tout est livré en PDF sur WhatsApp, le jour même.": "Learn a trade, sell your products, read our novels. Everything is delivered as a PDF on WhatsApp, the same day.",
+    "Commander sur WhatsApp": "Order on WhatsApp",
+    "Voir les livres": "See the books",
+    "recettes": "recipes",
+    "romans": "novels",
+    "formation IA": "AI course",
+    "livraison PDF": "PDF delivery",
+    "Nos livres": "Our books",
+    "Tous nos ouvrages, en créole et en français, livrés en PDF.": "All our titles, in Creole and French, delivered as PDF.",
+    "Best-seller": "Best-seller",
+    "3 volumes, 255 fiches : savon, alimentation, nettoyage. Mesures en grammes, onces et tasses, avec calcul du prix de revient.": "3 volumes, 255 recipes: soap, food, cleaning. Measures in grams, ounces and cups, with cost calculation.",
+    "gourdes · pack 3 volumes": "gourdes · 3-volume pack",
+    "Roman": "Novel",
+    "Science-fiction haïtienne en 3 tomes : un cristal vivant découvert dans la forêt de Macaya change le destin du pays.": "Haitian science fiction in 3 volumes: a living crystal found in the Macaya forest changes the country's fate.",
+    "gourdes / tome · 30 $US à l'étranger": "gourdes per volume · US$30 abroad",
+    "Enfants": "Children",
+    "10 contes : Bouki et Ti Malis, la poule, la mangue, le crabe. Chaque histoire a sa morale.": "10 tales: Bouki and Ti Malis, the hen, the mango, the crab. Each story carries a moral.",
+    "Prix sur demande": "Price on request",
+    "Coloriage": "Coloring",
+    "Cahier de coloriage bilingue créole-anglais : les enfants colorient et apprennent les mots.": "Bilingual Creole-English coloring book: children color and learn the words.",
+    "Histoire": "History",
+    "Récits historiques en plusieurs tomes, du temps colonial à aujourd'hui.": "Historical accounts in several volumes, from colonial times to today.",
+    "Formations": "Courses",
+    "Apprenez chez vous, avec un guide clair et un accompagnement sur WhatsApp.": "Learn at home, with a clear guide and support on WhatsApp.",
+    "Utiliser l'intelligence artificielle dans la pratique médicale : dossiers, résumés, recherche, éthique.": "Using artificial intelligence in medical practice: records, summaries, research, ethics.",
+    "Début 15 décembre 2026 · 20 places": "Starts 15 December 2026 · 20 seats",
+    "gourdes (100 HT)": "gourdes (100 HT)",
+    "Fabriquer du savon pour vendre": "Make soap to sell",
+    "Guide de 5 jours : sécurité, matériel, savon de corps, savon de lessive, calcul du prix, plan de vente.": "5-day guide: safety, equipment, body soap, laundry soap, price calculation, sales plan.",
+    "Guide PDF · à votre rythme": "PDF guide · at your own pace",
+    "gourdes": "gourdes",
+    "Services": "Services",
+    "Devoirs, examens, contrôles : un professeur répond, exercice par exercice.": "Homework, exams, quizzes: a teacher answers, exercise by exercise.",
+    "Soutien scolaire": "Homework support",
+    "Formule": "Package",
+    "Prix": "Price",
+    "1 exercice d'essai": "1 trial exercise",
+    "Gratuit": "Free",
+    "5 exercices": "5 exercises",
+    "10 exercices": "10 exercises",
+    "Commencer par l'exercice gratuit": "Start with the free exercise",
+    "Réponse en moins de 24 h. Photo de l'exercice acceptée.": "Answer within 24 hours. Photo of the exercise accepted.",
+    "Pourquoi DGG Solutions": "Why DGG Solutions",
+    "Livres écrits et fabriqués en Haïti": "Books written and made in Haiti",
+    "Livraison PDF le jour même": "Same-day PDF delivery",
+    "Paiement MonCash, NatCash, Sendwave": "Payment by MonCash, NatCash, Sendwave",
+    "Réponse humaine sur WhatsApp": "A real person answers on WhatsApp",
+    "Paiement": "Payment",
+    "Payez, envoyez la preuve sur WhatsApp, et recevez vos fichiers le jour même.": "Pay, send the proof on WhatsApp, and receive your files the same day.",
+    "Nom : DGG SOLUTIONS": "Name: DGG SOLUTIONS",
+    "Pour la diaspora": "For the diaspora",
+    "Envoyer ma preuve de paiement": "Send my payment proof",
+    "Livres, formations et services numériques": "Books, courses and digital services"
+  };
+  var nodes = document.querySelectorAll('[data-fr]');
+  nodes.forEach(function(el){ el.setAttribute('data-kr', el.innerHTML); });
+  function setLang(l){
+    nodes.forEach(function(el){
+      var fr = el.getAttribute('data-fr');
+      if (l === 'fr') el.innerHTML = fr;
+      else if (l === 'en') el.innerHTML = EN[fr] || el.getAttribute('data-kr');
+      else el.innerHTML = el.getAttribute('data-kr');
     });
-    var nodes = document.querySelectorAll('[data-fr]');
-    nodes.forEach(function(el){ el.setAttribute('data-kr', el.innerHTML); });
-    function setLang(l){
-      nodes.forEach(function(el){
-        el.innerHTML = (l === 'fr') ? el.getAttribute('data-fr') : el.getAttribute('data-kr');
-      });
-      document.documentElement.lang = (l === 'fr') ? 'fr' : 'ht';
-      document.getElementById('btn-fr').classList.toggle('on', l === 'fr');
-      document.getElementById('btn-kr').classList.toggle('on', l !== 'fr');
-    }
-    document.getElementById('btn-fr').onclick = function(){ setLang('fr'); };
-    document.getElementById('btn-kr').onclick = function(){ setLang('kr'); };
-  })();
+    document.documentElement.lang = (l === 'fr') ? 'fr' : (l === 'en' ? 'en' : 'ht');
+    ['kr','fr','en'].forEach(function(k){
+      var b = document.getElementById('btn-' + k);
+      if (b) b.classList.toggle('on', k === l);
+    });
+  }
+  document.getElementById('btn-fr').onclick = function(){ setLang('fr'); };
+  document.getElementById('btn-en').onclick = function(){ setLang('en'); };
+  document.getElementById('btn-kr').onclick = function(){ setLang('kr'); };
+})();
 </script>
 </body>
 </html>
