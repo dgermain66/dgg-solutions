@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGG Solutions — Liv, fòmasyon ak sèvis an kreyòl</title>
+<meta name="description" content="Liv an kreyòl, fòmasyon ak sèvis pou Ayiti: koleksion Aprann Prepare 85 Pwodwi, woman Luminos, kont, fòmasyon AI medikal, sipò devwa. Peman MonCash, NatCash, Sendwave.">
+<meta property="og:title" content="DGG Solutions — Liv, fòmasyon ak sèvis">
+<meta property="og:description" content="255 fich pou fè savon, manje ak netwayaj. Romans, kont, fòmasyon ak sipò devwa. PDF imedyat sou WhatsApp.">
+<meta property="og:image" content="img/v1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  :root{
+    --nwit:#08172E; --ble:#0E2E5C; --ble2:#123C77; --dore:#F2B33D; --dore2:#FFD27A;
+    --krèm:#FAF7F0; --nwa:#101B2C; --gri:#5B6B82; --liy:#E4E9F2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--nwa);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:rgba(8,23,46,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.5px}
+  .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--dore),#E08B1E);display:grid;place-items:center;color:#0B1B33;font-style:normal;font-weight:900;font-size:15px}
+  nav{display:none;gap:22px;font-size:14px;color:#C9D6E8}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--dore)}
+  .tools{display:flex;align-items:center;gap:8px}
+  .lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;color:#C9D6E8;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--dore);color:#0B1B33}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#16457F 0%,#08172E 62%);color:#fff;padding:54px 0 64px}
+  .hero:after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(closest-side,rgba(242,179,61,.22),transparent 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .kicker{color:var(--dore);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+  h1{font-size:38px;line-height:1.08;margin:14px 0 12px;letter-spacing:-.5px}
+  h1 em{color:var(--dore);font-style:normal}
+  .lead{font-size:17px;color:#D5E1F1;max-width:640px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:12px;font-size:15px}
+  .btn-g{background:#25D366;color:#06310f}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  .stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;color:var(--dore)}
+  .stat span{font-size:12.5px;color:#B9C9DE;text-transform:uppercase;letter-spacing:1px}
+  /* sections */
+  section{padding:56px 0}
+  .sec-head{max-width:640px;margin-bottom:26px}
+  h2{font-size:27px;letter-spacing:-.3px;color:var(--ble)}
+  .sec-head p{color:var(--gri);margin-top:8px}
+  .muted{color:var(--gri)}
+  /* cards */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .card{border:1px solid var(--liy);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(14,46,92,.06);transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(14,46,92,.12)}
+  .shot{background:linear-gradient(160deg,#0E2E5C,#08172E);display:grid;place-items:center;padding:18px;min-height:210px}
+  .shot img{width:100%;max-width:180px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .shot .trio{display:flex;gap:8px;justify-content:center;align-items:flex-end}
+  .shot .trio img{width:31%;max-width:none}
+  .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--ble);background:#EEF3FA;border-radius:999px;padding:4px 10px}
+  .card h3{font-size:19px;line-height:1.25}
+  .card p{font-size:14.5px;color:var(--gri)}
+  .price{margin-top:auto;display:flex;align-items:baseline;gap:6px;font-weight:900;color:var(--ble);font-size:23px}
+  .price small{font-size:13px;font-weight:600;color:var(--gri)}
+  .card .buy{display:block;text-align:center;background:#25D366;color:#06310f;font-weight:800;text-decoration:none;padding:12px;border-radius:11px;font-size:14.5px}
+  .card .buy.alt{background:var(--ble);color:#fff}
+  /* formations */
+  .form-band{background:var(--krèm);border-top:1px solid var(--liy);border-bottom:1px solid var(--liy)}
+  .two{display:grid;grid-template-columns:1fr;gap:18px}
+  .panel{background:#fff;border:1px solid var(--liy);border-radius:18px;padding:22px}
+  .panel h3{font-size:19px;color:var(--ble);margin-bottom:6px}
+  .panel .when{display:inline-block;margin:10px 0;background:#FFF6E3;color:#8A5A00;font-weight:700;font-size:13px;border-radius:8px;padding:6px 10px}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--liy)}
+  th{color:var(--gri);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  td b{color:var(--ble)}
+  /* payment */
+  .pay{background:var(--ble);color:#fff}
+  .pay h2{color:#fff}
+  .pay .sec-head p{color:#C9D6E8}
+  .paygrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+  .paycard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+  .paycard b{display:block;color:var(--dore);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+  .paycard span{font-size:19px;font-weight:800;letter-spacing:.5px}
+  .paycard em{display:block;font-style:normal;font-size:13px;color:#B9C9DE;margin-top:4px}
+  footer{background:#050F1D;color:#8FA3BE;font-size:13px;padding:28px 0;text-align:center}
+  footer b{color:#fff}
+  .float{position:fixed;right:16px;bottom:16px;z-index:60;background:#25D366;color:#06310f;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  @media(min-width:760px){
+    nav{display:flex}
+    h1{font-size:52px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:repeat(2,1fr)}
+    .paygrid{grid-template-columns:repeat(3,1fr)}
+    section{padding:70px 0}
+  }
+  @media(min-width:1020px){ .grid.three{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <div class="logo"><i>DG</i> DGG SOLUTIONS</div>
+  <nav>
+    <a href="#liv">Liv</a>
+    <a href="#formasyon">Fòmasyon</a>
+    <a href="#sevis">Sèvis</a>
+    <a href="#peman">Peman</a>
+  </nav>
+  <div class="tools">
+    <div class="lang">
+      <button id="btn-kr" class="on">KREYÒL</button>
+      <button id="btn-fr">FR</button>
+    </div>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <p class="kicker" data-fr="SAINT-MARC · HAÏTI">SAINT-MARC · AYITI</p>
+  <h1 data-fr="Des livres, des formations et des services <em>faits en Haïti</em>">Liv, fòmasyon ak sèvis <em>fèt an Ayiti</em></h1>
+  <p class="lead" data-fr="Apprenez un métier, vendez vos produits, lisez nos romans. Tout est livré en PDF sur WhatsApp, le jour même.">Aprann yon metye, vann pwodwi w, li woman nou yo. Tout bagay rive sou WhatsApp ou menm jou a, an PDF.</p>
+  <div class="btns">
+    <a class="btn btn-g" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20enterese%20nan%20liv%20ou%20f%C3%B2masyon%20ou%20yo" data-fr="Commander sur WhatsApp">Kòmande sou WhatsApp</a>
+    <a class="btn btn-o" href="#liv" data-fr="Voir les livres">Wè liv yo</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>255</b><span data-fr="recettes">resèt</span></div>
+    <div class="stat"><b>3</b><span data-fr="romans">woman</span></div>
+    <div class="stat"><b>1</b><span data-fr="formation IA">fòmasyon AI</span></div>
+    <div class="stat"><b>24h</b><span data-fr="livraison PDF">livrezon PDF</span></div>
+  </div>
+</div></div>
+
+<section id="liv"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-fr="Nos livres">Liv nou yo</h2>
+    <p data-fr="Tous nos ouvrages, en créole et en français, livrés en PDF.">Tout liv nou yo, an kreyòl ak an franse, yo livré an PDF.</p>
+  </div>
+  <div class="grid three">
+
+    <article class="card">
+      <div class="shot"><div class="trio">
+        <img src="img/v1.jpg" alt="Volim 1"><img src="img/v2.jpg" alt="Volim 2"><img src="img/v3.jpg" alt="Volim 3">
+      </div></div>
+      <div class="body">
+        <span class="tag" data-fr="Best-seller">Pi popilè</span>
+        <h3>Aprann Prepare 85 Pwodwi</h3>
+        <p data-fr="3 volumes, 255 fiches : savon, alimentation, nettoyage. Mesures en grammes, onces et tasses, avec calcul du prix de revient.">3 volim, 255 fich: savon, manje, netwayaj. Mezi an gram, an ons ak an tas, ak kalkil pri revyèn.</p>
+        <div class="price">1 000 <small data-fr="gourdes · pack 3 volumes">goud · pak 3 volim</small></div>
+        <a class="buy" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%203%20volim%20yo%20pou%201000%20goud">Kòmande</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="img/luminos.jpg" alt="Chroniques Luminos"></div>
+      <div class="body">
+        <span class="tag" data-fr="Roman">Woman</span>
+        <h3>Chroniques à l'échelle de Luminos</h3>
+        <p data-fr="Science-fiction haïtienne en 3 tomes : un cristal vivant découvert dans la forêt de Macaya change le destin du pays.">Syans-fiksyon ayisyen an 3 tòm: yon kristal vivan yo jwenn nan forè Macaya chanje desten peyi a.</p>
+        <div class="price">2 000 <small data-fr="gourdes / tome · 30 $US à l'étranger">goud / tòm · 30 $US etranje</small></div>
+        <a class="buy" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%20woman%20Luminos%20la">Kòmande</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="img/kont.jpg" alt="Kont ak lejand"></div>
+      <div class="body">
+        <span class="tag" data-fr="Enfants">Timoun</span>
+        <h3>Kont ak Lejand Ayisyen</h3>
+        <p data-fr="10 contes : Bouki et Ti Malis, la poule, la mangue, le crabe. Chaque histoire a sa morale.">10 istwa: Bouki ak Ti Malis, poul la, mango a, krab la. Chak istwa gen moral li.</p>
+        <div class="price" data-fr="Prix sur demande">Pri sou demand</div>
+        <a class="buy alt" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%20liv%20Kont%20ak%20Lejand%20la">Mande pri</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="img/koule.jpg" alt="Koule ak Aprann"></div>
+      <div class="body">
+        <span class="tag" data-fr="Coloriage">Koloraj</span>
+        <h3>Koule ak Aprann</h3>
+        <p data-fr="Cahier de coloriage bilingue créole-anglais : les enfants colorient et apprennent les mots.">Kayekolori bileng kreyòl-angle: timoun yo kolorye epi yo aprann mo yo.</p>
+        <div class="price" data-fr="Prix sur demande">Pri sou demand</div>
+        <a class="buy alt" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%20kayekolori%20Koule%20ak%20Aprann%20nan">Mande pri</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="img/histoires.jpg" alt="Histoires inédites d'Haïti"></div>
+      <div class="body">
+        <span class="tag" data-fr="Histoire">Istwa</span>
+        <h3>Histoires Inédites d'Haïti</h3>
+        <p data-fr="Récits historiques en plusieurs tomes, du temps colonial à aujourd'hui.">Istwa istorik an plizyè tòm, depi epòk kolonyal la rive jodi a.</p>
+        <div class="price" data-fr="Prix sur demande">Pri sou demand</div>
+        <a class="buy alt" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%20Histoires%20In%C3%A9dites%20d%27Ha%C3%AFti">Mande pri</a>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<div class="form-band" id="formasyon"><div class="wrap">
+  <section style="padding:56px 0">
+  <div class="sec-head">
+    <h2 data-fr="Formations">Fòmasyon</h2>
+    <p data-fr="Apprenez chez vous, avec un guide clair et un accompagnement sur WhatsApp.">Aprann bò lakay ou, ak yon gid klè ak sipò sou WhatsApp.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>AI nan Mond Medikal la</h3>
+      <p class="muted" data-fr="Utiliser l'intelligence artificielle dans la pratique médicale : dossiers, résumés, recherche, éthique.">Sèvi ak entèlijans atifisyèl nan pratik medikal: dosye, rezime, rechèch, etik.</p>
+      <span class="when" data-fr="Début 15 décembre 2026 · 20 places">Kòmanse 15 desanm 2026 · 20 plas</span>
+      <div class="price">500 <small data-fr="gourdes (100 HT)">goud (100 HT)</small></div>
+      <a class="buy" style="margin-top:12px" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%20enskr%C3%A8%20nan%20f%C3%B2masyon%20AI%20medikal%20la">Enskri</a>
+    </div>
+    <div class="panel">
+      <h3 data-fr="Fabriquer du savon pour vendre">Fè Savon pou Vann</h3>
+      <p class="muted" data-fr="Guide de 5 jours : sécurité, matériel, savon de corps, savon de lessive, calcul du prix, plan de vente.">Gid 5 jou: sekirite, materyèl, savon kò, savon lesiv, kalkil pri, plan vant.</p>
+      <span class="when" data-fr="Guide PDF · à votre rythme">Gid PDF · nan ritm ou</span>
+      <div class="price">1 000 <small data-fr="gourdes">goud</small></div>
+      <a class="buy" style="margin-top:12px" href="https://wa.me/50935519867?text=Bonjour%2C%20mwen%20vle%20gid%20F%C3%A8%20Savon%20pou%20Vann%20nan">Kòmande</a>
+    </div>
+  </div>
+  </section>
+</div></div>
+
+<section id="sevis"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-fr="Services">Sèvis</h2>
+    <p data-fr="Devoirs, examens, contrôles : un professeur répond, exercice par exercice.">Devwa, egzamen, kontwòl: yon pwofesè reponn, egzèsis pa egzèsis.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3 data-fr="Soutien scolaire">Sipò devwa</h3>
+      <table>
+        <tr><th data-fr="Formule">Fòmil</th><th data-fr="Prix">Pri</th></tr>
+        <tr><td data-fr="1 exercice d'essai">1 egzèsis esè</td><td><b data-fr="Gratuit">Gratis</b></td></tr>
+        <tr><td data-fr="5 exercices">5 egzèsis</td><td><b>500 goud</b></td></tr>
+        <tr><td data-fr="10 exercices">10 egzèsis</td><td><b>1 000 goud</b></td></tr>
+      </table>
+      <a class="buy" style="margin-top:14px" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20vle%201%20egz%C3%A8sis%20gratis%20nan%20sip%C3%B2%20devwa%20a" data-fr="Commencer par l'exercice gratuit">Kòmanse ak egzèsis gratis la</a>
+      <p class="muted" style="margin-top:10px;font-size:13px" data-fr="Réponse en moins de 24 h. Photo de l'exercice acceptée.">Repons nan mwens pase 24 èdtan. Foto egzèsis la aksepte.</p>
+    </div>
+    <div class="panel" style="background:linear-gradient(160deg,#0E2E5C,#08172E);color:#fff;border:0">
+      <h3 style="color:#F2B33D" data-fr="Pourquoi DGG Solutions">Poukisa DGG Solutions</h3>
+      <ul style="margin:10px 0 0 18px;color:#D5E1F1;font-size:14.5px">
+        <li data-fr="Livres écrits et fabriqués en Haïti">Liv ekri ak fabrike an Ayiti</li>
+        <li data-fr="Livraison PDF le jour même">Livrezon PDF menm jou a</li>
+        <li data-fr="Paiement MonCash, NatCash, Sendwave">Peman MonCash, NatCash, Sendwave</li>
+        <li data-fr="Réponse humaine sur WhatsApp">Yon moun reponn ou sou WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<div class="pay" id="peman"><div class="wrap">
+  <section style="padding:56px 0">
+    <div class="sec-head">
+      <h2 data-fr="Paiement">Peman</h2>
+      <p data-fr="Payez, envoyez la preuve sur WhatsApp, et recevez vos fichiers le jour même.">Peye, voye prèv la sou WhatsApp, epi w resevwa fichye w yo menm jou a.</p>
+    </div>
+    <div class="paygrid">
+      <div class="paycard"><b>MonCash</b><span>+509 3994-7674</span><em data-fr="Nom : DGG SOLUTIONS">Non: DGG SOLUTIONS</em></div>
+      <div class="paycard"><b>NatCash</b><span>+509 3551-9867</span><em data-fr="Nom : DGG SOLUTIONS">Non: DGG SOLUTIONS</em></div>
+      <div class="paycard"><b>Sendwave / TapTap Send</b><span>+509 3551-9867</span><em data-fr="Pour la diaspora">Pou dyaspora a</em></div>
+    </div>
+    <a class="btn btn-g" style="margin-top:22px" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20fin%20peye.%20Men%20pr%C3%A8v%20peman%20an." data-fr="Envoyer ma preuve de paiement">Voye prèv peman m</a>
+  </section>
+</div></div>
+
+<footer><div class="wrap">
+  <b>DGG SOLUTIONS</b> · Saint-Marc, Haïti<br>
+  WhatsApp +509 3551-9867 · dimitri.georges.author@gmail.com<br>
+  <span data-fr="Livres, formations et services numériques">Liv, fòmasyon ak sèvis dijital</span> © 2026
+</div></footer>
+
+<a class="float" href="https://wa.me/50935519867?text=Bonjou%2C%20mwen%20bezwen%20yon%20enf%C3%B2masyon" aria-label="WhatsApp">✆</a>
+
+<script>
+  (function(){
+    var fr = {};
+    document.querySelectorAll('[data-fr]').forEach(function(el){
+      fr[el.dataset.k] = fr[el.dataset.k] || {};
+    });
+    var nodes = document.querySelectorAll('[data-fr]');
+    nodes.forEach(function(el){ el.setAttribute('data-kr', el.innerHTML); });
+    function setLang(l){
+      nodes.forEach(function(el){
+        el.innerHTML = (l === 'fr') ? el.getAttribute('data-fr') : el.getAttribute('data-kr');
+      });
+      document.documentElement.lang = (l === 'fr') ? 'fr' : 'ht';
+      document.getElementById('btn-fr').classList.toggle('on', l === 'fr');
+      document.getElementById('btn-kr').classList.toggle('on', l !== 'fr');
+    }
+    document.getElementById('btn-fr').onclick = function(){ setLang('fr'); };
+    document.getElementById('btn-kr').onclick = function(){ setLang('kr'); };
+  })();
+</script>
+</body>
+</html>
