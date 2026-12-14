@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frekans DGG · Estidyo Son</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1a2b">
 <style>
 :root{--navy:#0b1a2b;--navy2:#12283f;--gold:#d4a537;--cream:#f4efe2;--grey:#9fb0c0}
 *{box-sizing:border-box}
@@ -317,6 +319,7 @@ function draw(){
 draw();
 
 })();
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
 </script>
 </body>
 </html>
