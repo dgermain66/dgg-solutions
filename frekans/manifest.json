@@ -1,0 +1,9 @@
+{
+  "name": "Estidyo Frekans DGG",
+  "short_name": "Frekans",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1a2b",
+  "theme_color": "#0b1a2b",
+  "icons": []
+}
