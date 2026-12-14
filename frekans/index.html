@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frekans DGG · Estidyo Son</title>
+<style>
+:root{--navy:#0b1a2b;--navy2:#12283f;--gold:#d4a537;--cream:#f4efe2;--grey:#9fb0c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 12px;border-bottom:1px solid rgba(212,165,55,.35);text-align:center}
+header .brand{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+header h1{margin:6px 0 2px;font-size:21px;font-weight:600}
+header p{margin:0;font-size:12px;color:var(--grey)}
+main{padding:14px 14px 90px;max-width:720px;margin:0 auto}
+h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tone{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;transition:.15s}
+.tone:hover{border-color:rgba(212,165,55,.6)}
+.tone.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.tone b{display:block;font-size:15px}
+.tone span{display:block;font-size:10px;opacity:.75;margin-top:2px}
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(9,20,33,.97);border-top:1px solid rgba(212,165,55,.35);padding:10px 14px;display:none;align-items:center;gap:12px}
+.player.show{display:flex}
+.player .info{flex:1;min-width:0}
+.player .info b{display:block;font-size:14px}
+.player .info span{font-size:11px;color:var(--grey)}
+button{font-family:inherit}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,.25)}
+canvas{width:100%;height:56px;display:block;margin:10px 0}
+.timer{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.timer button{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--cream);border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer}
+.timer button.on{border-color:var(--gold);color:var(--gold)}
+.note{background:rgba(212,165,55,.08);border-left:3px solid var(--gold);padding:10px 12px;font-size:12px;line-height:1.5;border-radius:4px;margin:16px 0}
+small{color:var(--grey);font-size:11px;line-height:1.6;display:block}
+#lock{position:fixed;inset:0;background:var(--navy);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock .box{max-width:340px;width:100%;text-align:center}
+#lock h2{color:var(--gold);font-size:13px}
+#lock .code{background:var(--navy2);border:1px dashed rgba(212,165,55,.5);border-radius:8px;padding:12px;font-size:17px;letter-spacing:2px;margin:12px 0;font-family:ui-monospace,monospace}
+#key{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:var(--navy2);color:var(--cream);text-align:center;letter-spacing:2px;font-size:15px;text-transform:uppercase}
+#msg{font-size:12px;margin-top:10px;min-height:18px;color:#e88}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="box">
+    <div class="brand" style="font-size:11px;letter-spacing:3px;color:#d4a537">DGG SOLUTIONS</div>
+    <h2 style="margin-top:14px">KÒD APARÈY OU</h2>
+    <div class="code" id="devcode">…</div>
+    <small>Voye kòd sa a sou WhatsApp +509 3551-9867. W ap resevwa kòd ouvèti a.</small>
+    <input id="key" placeholder="KÒD OUVÈTI" autocomplete="off">
+    <div id="msg"></div>
+    <button class="btn" id="unlock" style="margin-top:12px;width:100%">OUVRI</button>
+  </div>
+</div>
+
+<header>
+  <div class="brand">DGG Éditions · Port-au-Prince</div>
+  <h1>Estidyo Frekans</h1>
+  <p>Son pou detant · san entènèt</p>
+</header>
+
+<main>
+  <canvas id="wave"></canvas>
+
+  <h2>Son senp</h2>
+  <div class="grid" id="solo"></div>
+
+  <h2>Battman binaural (ekoutè obligatwa)</h2>
+  <div class="grid" id="bin"></div>
+
+  <div class="timer" id="timer">
+    <button data-min="1">1 min</button>
+    <button data-min="5">5 min</button>
+    <button data-min="10">10 min</button>
+    <button data-min="15">15 min</button>
+    <button data-min="0" class="on">San limit</button>
+  </div>
+
+  <div class="note">
+    Son sa yo se zouti pou detant ak pou konsantrasyon. Yo pa geri, yo pa ranplase doktè ni medikaman.
+    Kite volim nan yon nivo konfòtab. Pa koute ak volim fò pandan lontan.
+  </div>
+
+  <small>
+    Pou ekoutè: battman binaural la fèt ak de frekans, youn nan zòrèy gòch, youn nan zòrèy dwat.
+    Sou haut-parleur telefòn nan, battman an pa parèt.
+  </small>
+</main>
+
+<div class="player" id="player">
+  <div class="info"><b id="pname">—</b><span id="ptime">00:00</span></div>
+  <button class="btn ghost" id="stop">SISPANN</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- verrou ---------- */
+var SECRET = "DGG-FRK-2026-7Q4Z";
+function h32(s, seed){
+  var h = seed >>> 0;
+  for (var i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+    h = (h << 13) | (h >>> 19);
+    h = Math.imul(h, 0x5bd1e995) >>> 0;
+  }
+  return h >>> 0;
+}
+function b32(n){
+  var s = (n >>> 0).toString(32).toUpperCase();
+  while (s.length < 7) s = "0" + s;
+  return s;
+}
+function form(x){ return x.slice(0,4) + "-" + x.slice(4,7); }
+function deviceId(){
+  var id = null;
+  try { id = localStorage.getItem("dgg_dev"); } catch(e){}
+  if (!id){
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
+    try { localStorage.setItem("dgg_dev", id); } catch(e){}
+  }
+  return id;
+}
+function deviceCode(){
+  var raw = deviceId() + "|" + screen.width + "x" + screen.height + "|" + navigator.userAgent;
+  return "DGG-" + form(b32(h32(raw, 1234567)));
+}
+function keyFor(code){
+  var c = String(code).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return form(b32(h32(c + "|" + SECRET, 987654321)));
+}
+var myCode = deviceCode();
+document.getElementById("devcode").textContent = myCode;
+
+function unlocked(){ try { return localStorage.getItem("dgg_ok") === "1"; } catch(e){ return false; } }
+function openApp(){
+  document.getElementById("lock").classList.add("hide");
+  try { localStorage.setItem("dgg_ok", "1"); } catch(e){}
+}
+if (unlocked()) openApp();
+
+document.getElementById("unlock").addEventListener("click", function(){
+  var v = document.getElementById("key").value;
+  if (keyFor(myCode) === v.toUpperCase().replace(/\s/g, "")){
+    document.getElementById("msg").textContent = "";
+    openApp();
+  } else {
+    document.getElementById("msg").textContent = "Kòd la pa bon. Verifye l epi eseye ankò.";
+  }
+});
+
+/* ---------- audio ---------- */
+var ctx = null, master = null, nodes = [], analyser = null, current = null;
+var timerMin = 0, endTimer = null, startAt = 0;
+
+function ensureCtx(){
+  if (ctx) return ctx;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  ctx = new AC();
+  master = ctx.createGain();
+  master.gain.value = 0.18;
+  analyser = ctx.createAnalyser();
+  analyser.fftSize = 1024;
+  master.connect(analyser);
+  analyser.connect(ctx.destination);
+  return ctx;
+}
+
+function stopAll(){
+  nodes.forEach(function(n){ try { n.stop ? n.stop() : n.disconnect(); } catch(e){} });
+  nodes = [];
+  if (endTimer){ clearInterval(endTimer); endTimer = null; }
+  document.getElementById("player").classList.remove("show");
+  current = null;
+  Array.prototype.forEach.call(document.querySelectorAll(".tone"), function(el){ el.classList.remove("on"); });
+}
+
+function startTone(label, spec){
+  stopAll();
+  ensureCtx();
+  if (ctx.state === "suspended") ctx.resume();
+  master.gain.value = 0.18;
+
+  function osc(freq, pan){
+    var o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.value = freq;
+    var g = ctx.createGain();
+    g.gain.value = 0;
+    var p = ctx.createStereoPanner();
+    p.pan.value = pan;
+    o.connect(g); g.connect(p); p.connect(master);
+    o.start();
+    g.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.5);
+    nodes.push(o);
+  }
+
+  if (spec.beat){
+    osc(spec.carrier - spec.beat / 2, -1);
+    osc(spec.carrier + spec.beat / 2, 1);
+  } else {
+    osc(spec.freq, 0);
+  }
+
+  current = { label: label };
+  document.getElementById("pname").textContent = label;
+  document.getElementById("player").classList.add("show");
+
+  if (timerMin > 0){
+    startAt = Date.now();
+    var total = timerMin * 60 * 1000;
+    endTimer = setInterval(function(){
+      var left = total - (Date.now() - startAt);
+      if (left <= 0){ stopAll(); return; }
+      document.getElementById("ptime").textContent = fmt(left);
+    }, 500);
+  } else {
+    startAt = Date.now();
+    endTimer = setInterval(function(){
+      document.getElementById("ptime").textContent = fmt(Date.now() - startAt);
+    }, 500);
+  }
+}
+
+function fmt(ms){
+  var s = Math.max(0, Math.floor(ms / 1000));
+  var m = Math.floor(s / 60);
+  s = s % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+/* ---------- liste ---------- */
+var SOLO = [
+  [174, "Baz", ""],
+  [285, "Detant", ""],
+  [396, "Lage", ""],
+  [417, "Chanjman", ""],
+  [528, "Kè", ""],
+  [639, "Lyen", ""],
+  [741, "Klere", ""],
+  [852, "Retou", ""],
+  [963, "Inite", ""],
+  [432, "Akò", ""],
+  [440, "Referans", ""],
+  [136.1, "Om", ""]
+];
+var BIN = [
+  [2, "Delta 2 Hz"],
+  [6, "Teta 6 Hz"],
+  [10, "Alfa 10 Hz"],
+  [15, "Beta 15 Hz"],
+  [40, "Gama 40 Hz"]
+];
+
+function makeCard(parent, label, sub, spec){
+  var d = document.createElement("div");
+  d.className = "tone";
+  d.innerHTML = "<b>" + label + "</b><span>" + (sub || "&nbsp;") + "</span>";
+  d.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tone"), function(el){ el.classList.remove("on"); });
+    d.classList.add("on");
+    startTone(label + (sub ? " · " + sub : ""), spec);
+  });
+  parent.appendChild(d);
+}
+
+var soloBox = document.getElementById("solo");
+SOLO.forEach(function(t){
+  makeCard(soloBox, t[0] + " Hz", t[1], { freq: t[0] });
+});
+
+var binBox = document.getElementById("bin");
+BIN.forEach(function(t){
+  makeCard(binBox, t[1], "200 Hz", { carrier: 200, beat: t[0] });
+});
+
+document.getElementById("stop").addEventListener("click", stopAll);
+
+Array.prototype.forEach.call(document.querySelectorAll("#timer button"), function(b){
+  b.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll("#timer button"), function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    timerMin = parseInt(b.dataset.min, 10);
+  });
+});
+
+/* ---------- onde ---------- */
+var cvs = document.getElementById("wave");
+var cctx = cvs.getContext("2d");
+function draw(){
+  requestAnimationFrame(draw);
+  var w = cvs.clientWidth, h = cvs.clientHeight;
+  if (cvs.width !== w) { cvs.width = w; cvs.height = h; }
+  cctx.clearRect(0, 0, w, h);
+  cctx.strokeStyle = "rgba(212,165,55,0.85)";
+  cctx.lineWidth = 1.4;
+  cctx.beginPath();
+  if (!analyser || !current){
+    cctx.moveTo(0, h / 2); cctx.lineTo(w, h / 2);
+  } else {
+    var buf = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(buf);
+    for (var i = 0; i < buf.length; i++){
+      var x = (i / buf.length) * w;
+      var y = h / 2 + ((buf[i] - 128) / 128) * (h / 2 - 2);
+      if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+    }
+  }
+  cctx.stroke();
+}
+draw();
+
+})();
+</script>
+</body>
+</html>
