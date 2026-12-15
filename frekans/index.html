@@ -56,6 +56,7 @@ small{color:var(--grey);font-size:11px;line-height:1.6;display:block}
     <small>Voye kòd sa a sou WhatsApp +509 3551-9867. W ap resevwa kòd ouvèti a.</small>
     <input id="key" placeholder="KÒD OUVÈTI" autocomplete="off">
     <div id="msg"></div>
+    <noscript><div style="font-size:12px;color:#e88">JavaScript bloke. Louvri paj la nan Chrome.</div></noscript>
     <button class="btn" id="unlock" style="margin-top:12px;width:100%">OUVRI</button>
   </div>
 </div>
@@ -126,13 +127,15 @@ function deviceId(){
   var id = null;
   try { id = localStorage.getItem("dgg_dev"); } catch(e){}
   if (!id){
-    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
+    try { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random(); }
+    catch(e){ id = String(Date.now()) + String(Math.random()); }
     try { localStorage.setItem("dgg_dev", id); } catch(e){}
   }
   return id;
 }
 function deviceCode(){
-  var raw = deviceId() + "|" + screen.width + "x" + screen.height + "|" + navigator.userAgent;
+  var sw = window.screen ? screen.width : 0, sh = window.screen ? screen.height : 0;
+  var raw = deviceId() + "|" + sw + "x" + sh + "|" + navigator.userAgent;
   return "DGG-" + form(b32(h32(raw, 1234567)));
 }
 function keyFor(code){
